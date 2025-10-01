@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive CSS & JS Project</title>
+    <style>
+        /* ------------------------------
+        GENERAL STYLING
+        ------------------------------- */
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header h1 {
+            color: #6c5ce7;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #636e72;
+        }
+
+        /* ------------------------------
+        BUTTON STYLING
+        ------------------------------- */
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #6c5ce7;
+            color: white;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background: #a29bfe;
+            transform: scale(1.1);
+        }
+
+        /* ------------------------------
+        BOX ANIMATION
+        ------------------------------- */
+        .box {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            background-color: #fd79a8;
+            transition: transform 0.6s, background-color 0.6s;
+        }
+
+        .box.animate {
+            transform: rotate(360deg) scale(1.5);
+            background-color: #00b894;
+        }
+
+        /* ------------------------------
+        CARD FLIP EFFECT
+        ------------------------------- */
+        .card-container {
+            perspective: 1000px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .card {
+            width: 150px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card:hover {
+            transform: rotateY(180deg);
+        }
+
+        .card .front, .card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .card .front {
+            background: #0984e3;
+        }
+
+        .card .back {
+            background: #d63031;
+            transform: rotateY(180deg);
+        }
+
+        /* ------------------------------
+        POPUP MODAL
+        ------------------------------- */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.5s, opacity 0.5s;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .popup.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        #closePopup {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Interactive Web Page Project</h1>
+        <p>By Tshegofatso Moloto - Software Engineering Student</p>
+        <p>Hi! This page uses CSS animations and JavaScript functions to bring the page to life 😊</p>
+    </header>
+
+    <main>
+        <!-- BUTTON TO ANIMATE BOX -->
+        <button id="animateBtn">Animate the Box!</button>
+        <div class="box" id="box"></div>
+
+        <!-- CARD WITH FLIP EFFECT -->
+        <div class="card-container">
+            <div class="card">
+                <div class="front">Front Side</div>
+                <div class="back">Back Side</div>
+            </div>
+        </div>
+
+        <!-- POPUP MODAL -->
+        <button id="popupBtn">Show Popup</button>
+        <div class="popup" id="popup">
+            <span id="closePopup">&times;</span>
+            <p>Hello! This is my popup modal 😎</p>
+        </div>
+    </main>
+
+    <script>
+        // -----------------------------
+        // BY TSHEGOFATSO MOLOTO
+        // SOFTWARE ENGINEERING STUDENT
+        // -----------------------------
+
+        // Function to animate the pink box
+        function animateBox(elementId) {
+            const box = document.getElementById(elementId);
+            box.classList.toggle('animate'); // toggles the animation on/off
+        }
+
+        // Function to show/hide popup modal
+        function togglePopup(popupId) {
+            const popup = document.getElementById(popupId);
+            popup.classList.toggle('show'); // toggles popup visibility
+        }
+
+        // Function to calculate double of a number (demonstrates parameters and return values)
+        function calculateDouble(value) {
+            let result = value * 2; // local variable
+            return result; // returns result
+        }
+
+        // Event listener for button click to animate box
+        document.getElementById('animateBtn').addEventListener('click', function() {
+            animateBox('box');
+        });
+
+        // Event listener for showing popup
+        document.getElementById('popupBtn').addEventListener('click', function() {
+            togglePopup('popup');
+        });
+
+        // Event listener for closing popup
+        document.getElementById('closePopup').addEventListener('click', function() {
+            togglePopup('popup');
+        });
+
+        // Example usage of calculateDouble function
+        let myNumber = 5;
+        console.log("Double of", myNumber, "is", calculateDouble(myNumber));
+    </script>
+</body>
+</html>
